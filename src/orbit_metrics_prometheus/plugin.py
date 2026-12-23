@@ -85,15 +85,18 @@ class PrometheusPlugin(Plugin):
         application = self._application
         if application is None:
             return ControlResult(
-                "Prometheus plugin is not bound to an application.", succeeded=False
+                summary="Prometheus plugin is not bound to an application.", succeeded=False
             )
         application.diagnostics.update_runtime(application)
         snapshots = application.diagnostics.metrics.snapshots()
         exposition = self._exporter.export(snapshots)
         sample_count = sum(not line.startswith("#") for line in exposition.splitlines())
         return ControlResult(
-            "Prometheus exposition rendered.",
-            (f"metric_snapshots: {len(snapshots)}", f"exposition_samples: {sample_count}"),
+            summary="Prometheus exposition rendered.",
+            details=(
+                f"metric_snapshots: {len(snapshots)}",
+                f"exposition_samples: {sample_count}",
+            ),
         )
 
 
