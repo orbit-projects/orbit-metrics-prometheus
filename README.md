@@ -5,7 +5,9 @@ provides an optional Core plugin that contributes `/metrics`; Core itself does n
 that route.
 
 ```bash
-pip install orbit-core orbit-metrics orbit-auth orbit-metrics-prometheus
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install \
+  -e ./orbit-core -e ./orbit-metrics -e ./orbit-auth -e ./orbit-metrics-prometheus
 ```
 
 ```python
