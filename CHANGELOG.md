@@ -4,6 +4,10 @@ All notable changes to Orbit Metrics Prometheus are recorded here.
 
 ## [Unreleased]
 
+### Documentation
+
+- Remove stale local test, lint, type-check, and build results from the development guide.
+
 ### Fixed
 
 - Construct Core control action results with the keyword-only `summary` and `details` fields so
