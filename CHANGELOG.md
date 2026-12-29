@@ -6,7 +6,9 @@ All notable changes to Orbit Metrics Prometheus are recorded here.
 
 ### Documentation
 
+- Remove workspace checkout commands and current publication-status text.
 - Remove stale local test, lint, type-check, and build results from the development guide.
+
 
 ### Fixed
 

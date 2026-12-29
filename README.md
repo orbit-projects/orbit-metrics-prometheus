@@ -4,11 +4,8 @@
 provides an optional Core plugin that contributes `/metrics`; Core itself does not reserve or serve
 that route.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install \
-  -e ./orbit-core -e ./orbit-metrics -e ./orbit-auth -e ./orbit-metrics-prometheus
-```
+Install the plugin and its Orbit Core, Metrics, and Auth dependencies from the package sources
+configured for your application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -38,23 +35,19 @@ The package-specific guides cover [architecture](docs/architecture/overview.md),
 
 ## Development
 
-The endpoint tests use `orbit-testing` to drive the ASGI application in process. In the Orbit
-workspace, install that sibling package before the development extra:
+The endpoint tests use the separate `orbit-testing` development package to drive the ASGI
+application in process. Make it available from the configured development source, then run:
 
 ```bash
-python -m pip install -e ../orbit-core
-python -m pip install -e ../orbit-metrics
-python -m pip install -e ../orbit-testing
 python -m pip install -e '.[dev]'
 pytest
 ```
 
 `orbit-testing` is not a runtime dependency of the exporter or plugin.
 
-## Status
+## Compatibility
 
-This package is alpha; its API is not stable and it is not yet a published release. It supports
-Python 3.11 through 3.14.
+The package supports Python 3.11 through 3.14.
 
 Licensed under Apache-2.0.
 
